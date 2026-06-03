@@ -10,8 +10,12 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      CLIENT_ID: ${{ secrets.CLIENT_ID }}
       TEST_SECRET: ${{ secrets.TEST_SECRET }}
+    
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_PATH: ${{ secrets.DATABRICKS_PATH }}
+      
       DATABRICKS_AUTH_TYPE: azure-client-secret
     
       ARM_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
@@ -54,6 +58,13 @@ jobs:
       - name: Show Deployments
         run: |
           databricks apps list-deployments tesdab
+          
+      - name: Display generated app.yaml
+        run: |
+          echo "CLIENT_ID length: ${#CLIENT_ID}"
+          echo "TEST_SECRET length: ${#TEST_SECRET}"
+          echo "DATABRICKS_HOST length: ${#DATABRICKS_HOST}"
+          echo "DATABRICKS_PATH length: ${#DATABRICKS_PATH}"
           
       - name: Display generated app.yaml
         run: |
