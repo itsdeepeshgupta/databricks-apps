@@ -11,13 +11,6 @@ app.get("/kvtest", async (req, res) => {
 
   const url = process.env.KEY_VAULT_URL;
 
-  if (!url) {
-    return res.json({
-      success: false,
-      error: "KEY_VAULT_URL not set"
-    });
-  }
-
   try {
 
     https.get(url, (response) => {
