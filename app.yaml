@@ -1,18 +1,5 @@
 command: ["npm", "start"]
-port: 3000
 
 env:
   - name: KEY_VAULT_URL
     value: "https://testing-demo-poc1.vault.azure.net/"
-
-  - name: TENANT_ID
-    value: "e4e34038-ea1f-4882-b6e8-ccd776459ca0"
-
-  - name: CLIENT_ID
-    value: "246cfd43-77c5-4c63-8f77-d6a19a3876ec"
-
-  - name: CLIENT_SECRET
-    value: "client"
-    
-  - name: SECRET_NAME
-    value: "test-secret"
