@@ -55,12 +55,6 @@ jobs:
         run: |
           databricks apps list-deployments tesdab
           
-      - name: Display generated app.yaml
-        run: |
-          echo "CLIENT_ID length: ${#CLIENT_ID}"
-          echo "TEST_SECRET length: ${#TEST_SECRET}"
-          echo "DATABRICKS_HOST length: ${#DATABRICKS_HOST}"
-          echo "DATABRICKS_PATH length: ${#DATABRICKS_PATH}"
           
       - name: Display generated app.yaml
         run: |
@@ -68,4 +62,4 @@ jobs:
 
       - name: Redeploy App
         run: |
-          databricks apps deploy tesdab
+          databricks apps deploy test
