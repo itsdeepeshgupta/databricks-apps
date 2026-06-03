@@ -53,6 +53,10 @@ jobs:
       - name: Show Deployments
         run: |
           databricks apps list-deployments tesdab
+          
+      - name: Display generated app.yaml
+        run: |
+          cat app.yaml
 
       - name: Redeploy App
         run: |
