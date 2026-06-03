@@ -10,15 +10,9 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-
-      CLIENT_ID: ${{ secrets.CLIENT_ID }}
-      TEST_SECRET: ${{ secrets.TEST_SECRET }}
-
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
-      DATABRICKS_PATH: ${{ secrets.DATABRICKS_PATH }}
-
       DATABRICKS_AUTH_TYPE: azure-client-secret
-
+    
       ARM_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
       ARM_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
       ARM_TENANT_ID: ${{ secrets.DATABRICKS_TENANT_ID }}
