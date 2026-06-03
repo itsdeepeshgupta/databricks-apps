@@ -72,4 +72,4 @@ jobs:
 
       - name: Redeploy App
         run: |
-          databricks apps deploy tesdab
+          databricks apps deploy --auto-approve
