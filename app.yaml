@@ -12,6 +12,7 @@ env:
     value: "246cfd43-77c5-4c63-8f77-d6a19a3876ec"
 
   - name: CLIENT_SECRET
-    value: "client-secret"
+    value: "client"
+    
   - name: SECRET_NAME
     value: "test-secret"
