@@ -1,31 +1,44 @@
+const express = require("express");
 const { DefaultAzureCredential } = require("@azure/identity");
 const { SecretClient } = require("@azure/keyvault-secrets");
 
+const app = express();
+
+app.get("/", (req, res) => {
+    res.send("App Running");
+});
+
 app.get("/secret", async (req, res) => {
 
-  try {
+    try {
 
-    const credential = new DefaultAzureCredential();
+        const credential = new DefaultAzureCredential();
 
-    const client = new SecretClient(
-      process.env.KEY_VAULT_URL,
-      credential
-    );
+        const client = new SecretClient(
+            process.env.KEY_VAULT_URL,
+            credential
+        );
 
-    const secret = await client.getSecret("test-secret");
+        const secret = await client.getSecret("test-secret");
 
-    res.json({
-      success: true,
-      value: secret.value
-    });
+        res.json({
+            success: true,
+            value: secret.value
+        });
 
-  } catch (err) {
+    } catch (err) {
 
-    res.json({
-      success: false,
-      error: err.message
-    });
+        res.json({
+            success: false,
+            error: err.message
+        });
 
-  }
+    }
 
+});
+
+const port = process.env.DATABRICKS_APP_PORT || 8000;
+
+app.listen(port, () => {
+    console.log(`Running on port ${port}`);
 });
