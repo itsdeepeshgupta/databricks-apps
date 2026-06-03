@@ -5,3 +5,4 @@ resources:
   apps:
     tesdab:
       name: tesdab
+      source_code_path: .
