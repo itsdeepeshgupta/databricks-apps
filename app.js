@@ -1,42 +1,51 @@
 const express = require("express");
-const https = require("https");
+const { SecretClient } = require("@azure/keyvault-secrets");
+const { ClientSecretCredential } = require("@azure/identity");
 
 const app = express();
 
-app.get("/", (req, res) => {
-  res.send("App Running");
-});
+async function getSecrets() {
 
-app.get("/kvtest", async (req, res) => {
+    const credential = new ClientSecretCredential(
+        process.env.TENANT_ID,
+        process.env.CLIENT_ID,
+        process.env.CLIENT_SECRET
+    );
 
-  const url = process.env.KEY_VAULT_URL;
+    const client = new SecretClient(
+        process.env.KEY_VAULT_URL,
+        credential
+    );
 
-  try {
+    const cosmosKey = await client.getSecret("COSMOS-AUTH-KEY");
+    const azureClientSecret = await client.getSecret("AZURE-CLIENT-SECRET");
 
-    https.get(url, (response) => {
+    return {
+        cosmosKey: cosmosKey.value,
+        azureClientSecret: azureClientSecret.value
+    };
+}
 
-      res.json({
-        success: true,
-        statusCode: response.statusCode
-      });
+app.get("/secret", async (req, res) => {
 
-    }).on("error", (err) => {
+    try {
 
-      res.json({
-        success: false,
-        error: err.message
-      });
+        const secrets = await getSecrets();
 
-    });
+        res.json({
+            success: true,
+            cosmosKeyLength: secrets.cosmosKey.length,
+            azureClientSecretLength: secrets.azureClientSecret.length
+        });
 
-  } catch (err) {
+    } catch (err) {
 
-    res.json({
-      success: false,
-      error: err.message
-    });
+        res.json({
+            success: false,
+            error: err.message
+        });
 
-  }
+    }
 
 });
 
