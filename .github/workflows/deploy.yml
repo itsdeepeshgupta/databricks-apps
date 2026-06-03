@@ -1,0 +1,53 @@
+name: Deploy Databricks App
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  deploy:
+
+    runs-on: ubuntu-latest
+
+    env:
+
+      CLIENT_ID: ${{ secrets.CLIENT_ID }}
+      TEST_SECRET: ${{ secrets.TEST_SECRET }}
+
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_PATH: ${{ secrets.DATABRICKS_PATH }}
+
+      DATABRICKS_AUTH_TYPE: azure-client-secret
+
+      ARM_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      ARM_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      ARM_TENANT_ID: ${{ secrets.DATABRICKS_TENANT_ID }}
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install gettext
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext-base
+
+      - name: Generate app.yaml
+        run: |
+          envsubst < app.yaml.tpl > app.yaml
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Verify Login
+        run: |
+          databricks current-user me
+
+      - name: Show Apps
+        run: |
+          databricks apps list
+
+      - name: Redeploy App
+        run: |
+          databricks apps deploy tesdab
