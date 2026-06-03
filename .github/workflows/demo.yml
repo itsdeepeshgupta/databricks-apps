@@ -68,4 +68,4 @@ jobs:
 
       - name: Redeploy App
         run: |
-          databricks apps deploy --auto-approve
+          time databricks apps deploy --auto-approve
