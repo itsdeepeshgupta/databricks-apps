@@ -1,0 +1,71 @@
+name: Deploy Databricks App demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+
+  deploy:
+
+    runs-on: ubuntu-latest
+
+    env:
+      CLIENT_ID: ${{ secrets.CLIENT_ID }}
+      TEST_SECRET: ${{ secrets.TEST_SECRET }}
+    
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_PATH: ${{ secrets.DATABRICKS_PATH }}
+      
+      DATABRICKS_AUTH_TYPE: azure-client-secret
+    
+      ARM_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
+      ARM_CLIENT_SECRET: ${{ secrets.DATABRICKS_CLIENT_SECRET }}
+      ARM_TENANT_ID: ${{ secrets.DATABRICKS_TENANT_ID }}
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install gettext
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext-base
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Verify Login
+        run: |
+          databricks current-user me
+
+      - name: Show Apps
+        run: |
+          databricks apps list
+          
+      - name: Get App Details
+        run: |
+           databricks apps get tesdab
+           
+      - name: List Deployments
+        run: |
+          databricks apps list-deployments tesdab
+          
+      - name: Show Deployments
+        run: |
+          databricks apps list-deployments tesdab
+          
+      - name: Display generated app.yaml
+        run: |
+          echo "CLIENT_ID length: ${#CLIENT_ID}"
+          echo "TEST_SECRET length: ${#TEST_SECRET}"
+          echo "DATABRICKS_HOST length: ${#DATABRICKS_HOST}"
+          echo "DATABRICKS_PATH length: ${#DATABRICKS_PATH}"
+          
+      - name: Display generated app.yaml
+        run: |
+          cat app.yaml
+
+      - name: Redeploy App
+        run: |
+          databricks apps deploy --auto-approve
