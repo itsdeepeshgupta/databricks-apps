@@ -1,0 +1,7 @@
+bundle:
+  name: tesdab
+
+resources:
+  apps:
+    tesdab:
+      name: tesdab
