@@ -49,6 +49,10 @@ jobs:
       - name: List Deployments
         run: |
           databricks apps list-deployments tesdab
+          
+      - name: Show Deployments
+        run: |
+          databricks apps list-deployments tesdab
 
       - name: Redeploy App
         run: |
