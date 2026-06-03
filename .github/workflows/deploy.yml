@@ -11,6 +11,7 @@ jobs:
 
     env:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      TEST_SECRET: ${{ secrets.TEST_SECRET }}
       DATABRICKS_AUTH_TYPE: azure-client-secret
     
       ARM_CLIENT_ID: ${{ secrets.DATABRICKS_CLIENT_ID }}
