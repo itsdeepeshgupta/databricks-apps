@@ -62,4 +62,4 @@ jobs:
 
       - name: Redeploy App
         run: |
-          databricks apps deploy test
+          databricks apps deploy tesdab
