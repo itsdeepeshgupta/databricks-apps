@@ -4,4 +4,4 @@ timeout: 300
 
 env:
   - name: KEY_VAULT_URL
-    value: "https://testing-demo-poc.vault.azure.net/"
+    value: "https://testing-demo-poc1.vault.azure.net/"
