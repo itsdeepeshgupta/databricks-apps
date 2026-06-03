@@ -1,4 +1,4 @@
-name: Deploy Databricks App
+name: Deploy Databricks App demo
 
 on:
   workflow_dispatch:
