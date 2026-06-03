@@ -1,3 +1,13 @@
-npm install @azure/identity
-npm install @azure/keyvault-secrets
-npm install express
+{
+  "name": "keyvault-poc",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.11.0",
+    "@azure/keyvault-secrets": "^4.10.0",
+    "express": "^4.21.2"
+  }
+}
